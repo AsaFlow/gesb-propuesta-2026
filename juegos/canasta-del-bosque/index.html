@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="description" content="Un minuto en el bosque: mueve al osito, recoge frutas, bellotas, miel y estrellas y evita piedras y ramas. Sin cuentas ni partidas guardadas."><meta name="theme-color" content="#d8eadb"><link rel="canonical" href="https://grupoescolarsimonbolivar.cmrp.edu.mx/juegos/canasta-del-bosque/"><link rel="icon" type="image/png" href="/gesb-propuesta-2026/assets/brand/responsive/favicon-64.png"><meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Grupo Escolar Simón Bolívar"><meta property="og:title" content="Canasta del Bosque | Juegos | Grupo Escolar Simón Bolívar"><meta property="og:description" content="Un minuto en el bosque: mueve al osito, recoge frutas, bellotas, miel y estrellas y evita piedras y ramas. Sin cuentas ni partidas guardadas."><meta property="og:url" content="https://grupoescolarsimonbolivar.cmrp.edu.mx/juegos/canasta-del-bosque/"><meta property="og:image" content="https://grupoescolarsimonbolivar.cmrp.edu.mx/assets/games/canasta-del-bosque/assets/web/forest.webp"><meta property="og:image:alt" content="Claro del bosque ilustrado de Canasta del Bosque"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Canasta del Bosque | Juegos | Grupo Escolar Simón Bolívar"><meta name="twitter:description" content="Un minuto en el bosque: mueve al osito, recoge frutas, bellotas, miel y estrellas y evita piedras y ramas. Sin cuentas ni partidas guardadas."><meta name="twitter:image" content="https://grupoescolarsimonbolivar.cmrp.edu.mx/assets/games/canasta-del-bosque/assets/web/forest.webp"><title>Canasta del Bosque | Juegos | Grupo Escolar Simón Bolívar</title><link rel="stylesheet" href="/gesb-propuesta-2026/assets/games/canasta-del-bosque/src/styles.css"><script type="module" src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/src/app.js"></script></head><body data-integrated>
+  <main class="game-shell" id="game" data-state="loading" aria-label="Canasta del Bosque">
+<div class="game-return"><a class="game-back" href="/gesb-propuesta-2026/juegos/">← Juegos</a></div>
+    <div class="hud" aria-label="Marcadores de la partida">
+      <div class="counter"><img src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/star.webp" width="32" height="32" alt=""><span><small>Puntos</small><output id="points" aria-label="Puntos">0</output></span></div>
+      <div class="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V8m-3-6h6m-3 0v3"/></svg><span><small>Tiempo</small><output id="time" aria-label="Tiempo restante">1:00</output></span></div>
+      <button id="pause" class="pause-button" type="button" aria-label="Pausar partida" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="scene" width="840" height="1280" tabindex="0" role="img" aria-label="Bosque y osito con canasta. Usa las flechas izquierda y derecha o A y D para moverte." aria-describedby="controls-note"></canvas>
+
+      <section data-screen="loading" class="screen loading-screen" aria-labelledby="loading-title">
+        <div class="paper-panel"><span class="eyebrow">Una pequeña aventura</span><h2 id="loading-title">Canasta del Bosque</h2><p id="load-message" role="status">Preparando el bosque…</p><progress id="load-progress" max="14" value="0" aria-label="Carga de imágenes"></progress></div>
+      </section>
+
+      <section data-screen="start" class="screen start-screen" aria-labelledby="game-title" hidden>
+        <div class="wood-title"><h1 id="game-title"><span>Canasta</span><span>del Bosque</span></h1></div>
+        <p class="tagline">Atrapa los tesoros del bosque<br>y evita los obstáculos.</p>
+        <img class="menu-bear" src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/bear-present.webp" width="600" height="600" alt="El osito institucional te saluda sosteniendo su canasta" draggable="false">
+        <div class="menu-actions"><button id="play" class="button gold" type="button" disabled><span aria-hidden="true">▶</span> Jugar</button><button id="how" class="button navy" type="button">Cómo jugar <span aria-hidden="true">?</span></button></div>
+      </section>
+
+      <section data-screen="instructions" class="screen instructions-screen" aria-labelledby="instructions-title" hidden>
+        <div class="paper-panel instructions-panel"><h2 id="instructions-title">¿Cómo jugar?</h2>
+          <ol class="steps">
+            <li><div class="step-art"><span aria-hidden="true">←</span><img src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/bear-hold.webp" width="64" height="64" alt=""><span aria-hidden="true">→</span></div><p>Muévete a izquierda<br>y derecha.</p></li>
+            <li><div class="step-art treasures"><img src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/apple.webp" width="38" height="38" alt=""><img src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/pear.webp" width="38" height="38" alt=""><img src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/acorn.webp" width="38" height="38" alt=""><img src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/honey.webp" width="38" height="38" alt=""><img src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/star.webp" width="38" height="38" alt=""></div><p>Recoge frutas, bellotas,<br>miel y estrellas.</p></li>
+            <li><div class="step-art"><img src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/rock.webp" width="48" height="48" alt=""><img src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/branch.webp" width="58" height="58" alt=""></div><p>Evita las piedras<br>y las ramas.</p></li>
+          </ol>
+          <p class="rules">Cada objeto suma 1 punto.<br>Cada obstáculo resta 1.<br>Tienes <strong>60 segundos</strong>.</p>
+          <button id="lets-go" class="button gold" type="button">¡Vamos! <span aria-hidden="true">→</span></button>
+          <button id="instructions-home" class="text-button" type="button">Volver al inicio</button>
+        </div>
+      </section>
+
+      <section data-screen="paused" class="screen shade" aria-labelledby="pause-title" role="dialog" aria-modal="true" hidden>
+        <div class="paper-panel pause-panel"><span class="eyebrow">Respira un momento</span><h2 id="pause-title">Pausa</h2><p>El bosque te espera.<br>Tu tiempo está detenido.</p><button id="resume" class="button gold" type="button">Continuar <span aria-hidden="true">▶</span></button><button id="pause-home" class="button navy" type="button">Volver al inicio</button></div>
+      </section>
+
+      <section data-screen="results" class="screen results-screen" aria-labelledby="results-title" hidden>
+        <div class="result-heading"><span class="eyebrow">Un minuto de aventura</span><h2 id="results-title" tabindex="-1">¡Buen trabajo!</h2></div>
+        <img class="result-bear" src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/bear-celebrate.webp" width="600" height="600" alt="El mismo osito celebra con su canasta" draggable="false">
+        <div class="result-score"><img src="/gesb-propuesta-2026/assets/games/canasta-del-bosque/assets/web/star.webp" width="45" height="45" alt=""><p><strong id="final-score">0</strong> puntos</p></div>
+        <div class="menu-actions"><button id="again" class="button gold" type="button">Jugar de nuevo <span aria-hidden="true">↻</span></button><button id="results-home" class="button navy" type="button">Inicio</button></div>
+      </section>
+
+      <section data-screen="error" class="screen shade" aria-labelledby="error-title" hidden><div class="paper-panel"><h2 id="error-title">El bosque no pudo abrirse</h2><p id="error-message">Una imagen no está disponible. Revisa la conexión con el servidor local e inténtalo otra vez.</p><button id="retry" class="button gold" type="button">Reintentar carga</button></div></section>
+    </div>
+    <div id="controls" class="touch-controls" role="group" aria-label="Mover al osito">
+      <button id="left" type="button" aria-label="Mover a la izquierda" aria-pressed="false" disabled><span aria-hidden="true">←</span></button>
+      <span class="control-caption" aria-hidden="true">Mantén<br>pulsado</span>
+      <button id="right" type="button" aria-label="Mover a la derecha" aria-pressed="false" disabled><span aria-hidden="true">→</span></button>
+    </div>
+    <p id="controls-note" class="controls-note">Flechas o A/D · Mantén pulsado para moverte</p>
+    <p class="privacy-note">Sin cuentas. Sin guardar partidas.</p>
+    <p id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+  </main>
+  <noscript><p class="no-script">Este juego necesita JavaScript para mover al osito. No solicita datos ni guarda partidas.</p></noscript>
+</body></html>

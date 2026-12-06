@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Muévete a los lados, recoge estrellas y llega más alto. Un juego de habilidad de 90 segundos, sin cuentas ni puntuaciones guardadas."><meta name="theme-color" content="#d7ecfa"><link rel="canonical" href="https://grupoescolarsimonbolivar.cmrp.edu.mx/juegos/aventura-en-las-nubes/"><link rel="icon" type="image/png" href="/gesb-propuesta-2026/assets/brand/responsive/favicon-64.png"><meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Grupo Escolar Simón Bolívar"><meta property="og:title" content="Aventura en las Nubes | Juegos | Grupo Escolar Simón Bolívar"><meta property="og:description" content="Muévete a los lados, recoge estrellas y llega más alto. Un juego de habilidad de 90 segundos, sin cuentas ni puntuaciones guardadas."><meta property="og:url" content="https://grupoescolarsimonbolivar.cmrp.edu.mx/juegos/aventura-en-las-nubes/"><meta property="og:image" content="https://grupoescolarsimonbolivar.cmrp.edu.mx/assets/games/aventura-en-las-nubes/assets/web/sky.webp"><meta property="og:image:alt" content="Cielo ilustrado de Aventura en las Nubes"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Aventura en las Nubes | Juegos | Grupo Escolar Simón Bolívar"><meta name="twitter:description" content="Muévete a los lados, recoge estrellas y llega más alto. Un juego de habilidad de 90 segundos, sin cuentas ni puntuaciones guardadas."><meta name="twitter:image" content="https://grupoescolarsimonbolivar.cmrp.edu.mx/assets/games/aventura-en-las-nubes/assets/web/sky.webp"><title>Aventura en las Nubes | Juegos | Grupo Escolar Simón Bolívar</title><link rel="stylesheet" href="/gesb-propuesta-2026/assets/games/aventura-en-las-nubes/src/styles.css"><script type="module" src="/gesb-propuesta-2026/assets/games/aventura-en-las-nubes/src/app.js"></script></head><body data-state="home" data-integrated>
+    <div class="world-backdrop" aria-hidden="true"></div>
+    <header class="page-heading"><a class="game-back" href="/gesb-propuesta-2026/juegos/">← Juegos</a>
+      <span hidden class="mini-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.8 6.1 6.7.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.7-.8Z" /></svg></span>
+      <span>Aventura en las Nubes <span class="heading-divider" aria-hidden="true">·</span> 90 segundos</span>
+    </header>
+
+    <main id="game-shell" class="game-shell" aria-label="Aventura en las Nubes">
+      <div id="game-stage" class="game-stage">
+        <canvas id="game-canvas" width="420" height="720" role="img" aria-label="Escenario del juego. Mueve al osito con las flechas izquierda y derecha o con A y D. El osito salta automáticamente.">
+          Tu navegador necesita Canvas para mostrar este juego. Los menús y controles se utilizan con teclado o con los botones de la pantalla.
+        </canvas>
+
+        <div id="hud" class="hud" hidden>
+          <div class="hud-pill score-pill" aria-label="Estrellas recogidas">
+            <svg class="hud-star" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 4.3 8.7 9.6 1.4-6.9 6.8 1.6 9.6-8.6-4.6-8.6 4.6 1.6-9.6-6.9-6.8 9.6-1.4Z" /></svg>
+            <span id="score">0</span>
+          </div>
+          <div class="hud-pill time-pill" aria-label="Tiempo restante">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 8v5l3 2M9 2h6M12 2v3" /></svg>
+            <span id="time">01:30</span>
+          </div>
+          <button id="pause" class="pause-button" type="button" aria-label="Pausar la partida">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+          </button>
+        </div>
+
+        <section id="screen-home" class="screen screen-home" aria-labelledby="home-title">
+          <div class="home-copy">
+            <p class="eyebrow">Una pequeña gran aventura</p>
+            <h1 id="home-title"><span>Aventura</span><span>en las Nubes</span></h1>
+            <p class="home-instructions">Muévete a los lados, recoge estrellas y llega más alto</p>
+          </div>
+          <div class="home-character" aria-hidden="true">
+            <span class="character-glow"></span>
+            <img class="bear-home" src="/gesb-propuesta-2026/assets/games/aventura-en-las-nubes/assets/web/bear-present.webp" width="768" height="1024" alt="" draggable="false" />
+          </div>
+          <div class="home-actions">
+            <button id="play" class="button button-gold" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8Z" /></svg>
+              Jugar
+            </button>
+            <button id="how" class="button button-navy button-secondary" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.6 8.9a2.5 2.5 0 0 1 4.8.9c0 1.8-2.4 2-2.4 3.7M12 17h.01" /></svg>
+              Cómo jugar
+            </button>
+          </div>
+        </section>
+
+        <section id="screen-how" class="screen screen-how" aria-labelledby="how-title" hidden>
+          <div class="instruction-sheet">
+            <p class="eyebrow">Tu aventura empieza aquí</p>
+            <h2 id="how-title" tabindex="-1">Cómo jugar</h2>
+            <p class="how-lead">El osito salta solo.<br />Tú eliges hacia dónde ir.</p>
+            <ol class="how-steps">
+              <li>
+                <span class="instruction-visual arrow-visual" aria-hidden="true"><svg viewBox="0 0 76 46"><path d="M29 8 10 23l19 15V28h18v10l19-15L47 8v10H29Z" /></svg></span>
+                <span><strong>Muévete a izquierda y derecha.</strong><small>Usa las flechas, A / D o los botones táctiles.</small></span>
+              </li>
+              <li>
+                <span class="instruction-visual" aria-hidden="true"><img src="/gesb-propuesta-2026/assets/games/aventura-en-las-nubes/assets/web/star.webp" width="128" height="128" alt="" /></span>
+                <span><strong>Recoge estrellas y sigue subiendo.</strong><small>Cada estrella suma un punto.</small></span>
+              </li>
+              <li>
+                <span class="instruction-visual storm-visual" aria-hidden="true"><img src="/gesb-propuesta-2026/assets/games/aventura-en-las-nubes/assets/web/storm.webp" width="192" height="160" alt="" /></span>
+                <span><strong>Evita las nubes de tormenta.</strong><small>Son oscuras y tienen un rayo.</small></span>
+              </li>
+            </ol>
+            <p class="how-note">Tienes 90 segundos. Si caes o tocas una tormenta, puedes volver a intentarlo.</p>
+            <button id="lets-go" class="button button-gold" type="button">¡Vamos!</button>
+          </div>
+        </section>
+
+        <section id="screen-pause" class="screen screen-pause" aria-labelledby="pause-title" hidden>
+          <div class="pause-sheet">
+            <span class="pause-emblem" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M11 8v16M21 8v16" /></svg></span>
+            <p class="eyebrow">El cielo puede esperar</p>
+            <h2 id="pause-title" tabindex="-1">Una pequeña pausa</h2>
+            <p>El tiempo también se detuvo.<br />Continúa cuando quieras.</p>
+            <div class="screen-actions">
+              <button id="resume" class="button button-gold" type="button">Continuar</button>
+              <button id="pause-home" class="button button-quiet" type="button">Volver al inicio</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="screen-results" class="screen screen-results" aria-labelledby="result-title" hidden>
+          <div class="results-copy">
+            <p class="eyebrow">Cada aventura cuenta</p>
+            <h2 id="result-title" tabindex="-1">¡Buen intento!</h2>
+            <div class="result-score-wrap">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 4.3 8.7 9.6 1.4-6.9 6.8 1.6 9.6-8.6-4.6-8.6 4.6 1.6-9.6-6.9-6.8 9.6-1.4Z" /></svg>
+              <strong id="result-score">0</strong>
+              <span>estrellas recogidas</span>
+            </div>
+          </div>
+          <div class="results-character"><img id="result-bear" class="bear-results" src="/gesb-propuesta-2026/assets/games/aventura-en-las-nubes/assets/web/bear-celebrate.webp" width="768" height="1024" alt="El osito celebra tu aventura." draggable="false" /></div>
+          <div class="results-actions screen-actions">
+            <button id="replay" class="button button-gold" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5" /></svg>Jugar de nuevo</button>
+            <button id="results-home" class="button button-navy button-secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10" /></svg>Inicio</button>
+          </div>
+        </section>
+
+        <div class="loading-area">
+          <p id="load-status" role="status" aria-live="polite">Preparando tu aventura…</p>
+          <button id="retry-assets" class="retry-button" type="button" hidden>Volver a cargar</button>
+        </div>
+      </div>
+
+      <div id="touch-controls" class="touch-controls" aria-label="Controles de movimiento" hidden>
+        <button id="move-left" class="direction-button" type="button" aria-label="Mover a la izquierda; mantén presionado"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m18 6-10 10 10 10M9 16h18" /></svg></button>
+        <span class="touch-hint" aria-hidden="true">Mantén<br />presionado</span>
+        <button id="move-right" class="direction-button" type="button" aria-label="Mover a la derecha; mantén presionado"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m14 6 10 10-10 10M23 16H5" /></svg></button>
+      </div>
+      <p id="keyboard-hint" class="keyboard-hint">Muévete con <kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd><span aria-hidden="true"> · </span>Pausa con <kbd>Esc</kbd></p>
+    </main>
+
+    <p class="page-note">Sin cuentas ni puntuaciones guardadas. Solo jugar y volver a intentarlo.</p>
+    <noscript><p class="noscript-message">Activa JavaScript para jugar. No se envían ni se guardan datos del jugador.</p></noscript>
+  </body></html>
