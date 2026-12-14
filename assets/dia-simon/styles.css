@@ -1,0 +1,260 @@
+:root {
+  --simon-navy: #202a53;
+  --simon-red: #e30613;
+  --simon-red-hover: #b50812;
+  --simon-yellow: #ffe110;
+  --simon-paper: #f4f6fb;
+  --simon-line: #cfd5e4;
+}
+
+#contenido .p2-page :is(.p2-meaning, .p2-explore) .p2-section-label {
+  color: var(--simon-red-hover);
+}
+
+#contenido .p2-page :is(.p2-meaning, .p2-explore) h2 {
+  color: var(--simon-navy);
+}
+
+.simon-wrap {
+  width: min(100% - 2rem, 73rem);
+  margin-inline: auto;
+}
+
+.simon-promo {
+  margin-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 7vw, 5.5rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-inline-start: .3rem solid var(--simon-yellow);
+  border-radius: 1.25rem;
+  background: var(--simon-paper);
+  color: var(--simon-navy);
+}
+
+.simon-promo,
+.simon-hero-grid,
+.simon-visit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.35rem, 5vw, 4rem);
+}
+
+.simon-promo h2,
+.simon-hero h1 {
+  margin: 0;
+  color: var(--simon-navy);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.simon-promo h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.simon-promo p,
+.simon-hero p {
+  margin-block: .8rem 1.35rem;
+  max-width: 45ch;
+  line-height: 1.65;
+}
+
+.simon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: .7rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  background: var(--simon-red);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.simon-button:hover {
+  background: var(--simon-red-hover);
+  color: #fff;
+}
+
+.simon-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .9rem;
+}
+
+.simon-level-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: .35rem;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline var(--simon-yellow);
+  text-underline-offset: .2em;
+}
+
+.simon-level-link:hover {
+  color: var(--simon-yellow);
+}
+
+.simon-admissions-link {
+  display: block;
+  margin-top: 1rem;
+  color: var(--simon-red-hover);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.simon-page {
+  color: var(--simon-navy);
+  background: #fff;
+}
+
+.simon-hero {
+  padding-block: clamp(2rem, 6vw, 5.5rem);
+  background: var(--simon-paper);
+}
+
+.simon-hero h1 {
+  font-size: clamp(2.6rem, 6.3vw, 5rem);
+  max-width: 11ch;
+}
+
+.simon-hero h1::before {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  height: .22rem;
+  margin-bottom: .85rem;
+  background: var(--simon-yellow);
+}
+
+.simon-breadcrumb {
+  display: flex;
+  gap: .6rem;
+  margin-bottom: 1.25rem;
+  font-size: .86rem;
+}
+
+.simon-breadcrumb a,
+.simon-direct,
+.simon-privacy a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.simon-visit {
+  align-items: start;
+  padding-block: clamp(2.2rem, 6vw, 5.5rem);
+}
+
+.simon-visit h2 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+}
+
+.simon-visit h3 {
+  margin: 1.3rem 0 .35rem;
+  font-size: 1.22rem;
+}
+
+.simon-details p {
+  max-width: 48ch;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.simon-details .simon-note {
+  margin-top: 1.5rem;
+  padding: .85rem 1rem;
+  border-inline-start: .2rem solid var(--simon-yellow);
+  background: var(--simon-paper);
+}
+
+.simon-reservation {
+  padding: clamp(1.1rem, 3.5vw, 2rem);
+  border: 1px solid var(--simon-line);
+  border-radius: 1rem;
+  scroll-margin-top: 6.5rem;
+}
+
+.simon-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .95rem;
+}
+
+.simon-form[hidden] {
+  display: none;
+}
+
+.simon-field {
+  min-width: 0;
+}
+
+.simon-field-full {
+  grid-column: 1 / -1;
+}
+
+.simon-field label {
+  display: block;
+  margin-bottom: .25rem;
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.simon-field label span,
+.simon-field small {
+  color: #465477;
+  font-size: .79rem;
+  font-weight: 400;
+}
+
+.simon-field :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .55rem .65rem;
+  border: 1px solid #7481a0;
+  border-radius: .4rem;
+  background: #fff;
+  color: var(--simon-navy);
+  font: inherit;
+}
+
+.simon-privacy,
+.simon-direct {
+  font-size: .86rem;
+  line-height: 1.55;
+}
+
+.simon-privacy {
+  margin: 0;
+}
+
+.simon-direct {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+@media (max-width: 48rem) {
+  .simon-promo,
+  .simon-hero-grid,
+  .simon-visit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 30rem) {
+  .simon-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

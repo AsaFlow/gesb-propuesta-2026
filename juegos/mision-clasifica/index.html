@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="description" content="Ayuda al osito a colocar cada objeto en su caja. Practica con tres ejemplos sin reloj o clasifica objetos en un reto de 60 segundos, sin cuentas ni resultados guardados."><meta name="theme-color" content="#d9effa"><link rel="canonical" href="https://grupoescolarsimonbolivar.cmrp.edu.mx/juegos/mision-clasifica/"><link rel="icon" type="image/png" href="/gesb-propuesta-2026/assets/brand/responsive/favicon-64.png"><meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="Grupo Escolar Simón Bolívar"><meta property="og:title" content="Misión Clasifica | Juegos | Grupo Escolar Simón Bolívar"><meta property="og:description" content="Ayuda al osito a colocar cada objeto en su caja. Practica con tres ejemplos sin reloj o clasifica objetos en un reto de 60 segundos, sin cuentas ni resultados guardados."><meta property="og:url" content="https://grupoescolarsimonbolivar.cmrp.edu.mx/juegos/mision-clasifica/"><meta property="og:image" content="https://grupoescolarsimonbolivar.cmrp.edu.mx/assets/games/mision-clasifica/assets/web/market-desktop.webp"><meta property="og:image:alt" content="Plaza de mercado ilustrada de Misión Clasifica"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Misión Clasifica | Juegos | Grupo Escolar Simón Bolívar"><meta name="twitter:description" content="Ayuda al osito a colocar cada objeto en su caja. Practica con tres ejemplos sin reloj o clasifica objetos en un reto de 60 segundos, sin cuentas ni resultados guardados."><meta name="twitter:image" content="https://grupoescolarsimonbolivar.cmrp.edu.mx/assets/games/mision-clasifica/assets/web/market-desktop.webp"><title>Misión Clasifica | Juegos | Grupo Escolar Simón Bolívar</title><link rel="stylesheet" href="/gesb-propuesta-2026/assets/games/mision-clasifica/src/styles.css"><script type="module" src="/gesb-propuesta-2026/assets/games/mision-clasifica/src/app.js"></script></head><body data-screen="loading" data-integrated>
+  <div class="market-backdrop" aria-hidden="true"></div>
+  <header class="topline"><a class="game-back" href="/gesb-propuesta-2026/juegos/">← Juegos</a><span>Una caja. Una elección. Una estrella.</span></header>
+  <main id="app">
+    <div id="loading" class="loading" role="status"><span id="loading-message">Preparamos el mercado…</span><progress id="load-progress" max="1" value="0" aria-label="Carga del juego"></progress><button id="retry" class="button navy" hidden>Volver a cargar</button></div>
+    <section id="screen-home" class="screen welcome" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <span class="eyebrow">Una pequeña gran misión</span>
+        <h1 id="welcome-title"><span>Misión</span> Clasifica</h1>
+        <p class="intro">Ayuda al osito a colocar cada objeto en su caja.</p>
+        <div class="welcome-actions">
+          <button id="practice" class="button gold" type="button" disabled>Practicar sin tiempo</button>
+          <button id="play" class="button navy" type="button" disabled>Reto de 60 segundos</button>
+          <button id="how" class="text-button practice-guide" type="button" disabled>Cómo jugar</button>
+        </div>
+      </div>
+      <div class="welcome-character"><div class="character-sun" aria-hidden="true"></div><img data-art="present" width="464" height="600" alt="El osito naranja con su babero institucional y mochila azul" hidden></div>
+    </section>
+    <section id="screen-how" class="screen how-screen" aria-labelledby="how-title" hidden>
+      <div class="instruction-panel"><div class="how-heading"><img data-art="present" width="64" height="83" alt="" hidden><div><span class="eyebrow">Tu misión empieza aquí</span><h2 id="how-title" tabindex="-1">Cómo jugar</h2></div></div>
+      <ol class="steps">
+        <li><img data-art="apple" width="64" height="64" alt="" hidden><div><strong>Observa el objeto.</strong><p>Su nombre aparece junto al osito.</p></div></li>
+        <li><img data-art="crate" width="78" height="52" alt="" hidden><div><strong>Elige su caja.</strong><p>Tócala, haz clic o usa las teclas 1, 2 y 3.</p></div></li>
+        <li><img data-art="star" width="64" height="64" alt="" hidden><div><strong>En el reto, suma estrellas.</strong><p>Cada objeto bien clasificado suma una.</p></div></li>
+      </ol>
+      <p class="how-note">Empieza con tres ejemplos sin reloj. Toca Pista para recibir una ayuda. Si aún tienes dudas, toca Ver caja y el osito te mostrará dónde va. Cuando quieras, puedes jugar el reto de 60 segundos.</p>
+      <button id="lets-go" class="button gold" type="button">Practicar sin tiempo</button>
+      <button id="how-home" class="text-button" type="button">Volver al inicio</button></div>
+    </section>
+    <section id="screen-game" class="screen game-screen" aria-label="Partida de Misión Clasifica" hidden>
+      <div id="game-content">
+        <div class="hud">
+          <div class="pill practice-pill" id="practice-pill" hidden><span>Práctica</span><strong id="practice-progress">0 de 3</strong></div>
+          <div class="pill score-pill" id="score-pill"><img data-art="star" width="34" height="34" alt="Estrellas" hidden><strong id="score">0</strong></div>
+          <div class="pill time-pill" id="time-pill"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"></circle><path d="M9 2h6M12 5V2m0 7v5l3 2"></path></svg><span id="timer" aria-label="Tiempo restante">01:00</span></div>
+          <button id="practice-hint" class="practice-assist" type="button" aria-controls="feedback" hidden>Pista</button>
+          <button id="pause" class="pause-button" type="button" aria-label="Pausar partida"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12"></path></svg></button>
+        </div>
+        <div id="arena" class="arena"><p id="object-name" class="object-name" tabindex="-1" aria-live="polite" aria-atomic="true"></p><div id="actor-anchor" class="actor-anchor"><div id="courier" class="courier"><img id="game-bear" width="464" height="600" alt="Osito sosteniendo el objeto"><img id="active-object" class="active-object" width="192" height="192" alt=""></div></div></div>
+        <div id="boxes" class="boxes" role="group" aria-label="Elige una caja">
+          <button class="category-box" data-category="fruits" aria-keyshortcuts="1" aria-label="Frutas, tecla 1"><span class="crate-art" aria-hidden="true"></span><img class="category-icon" data-art="apple" width="80" height="80" alt="" hidden><span class="category-label">Frutas</span><span class="category-key" aria-hidden="true">1</span><img class="reward" data-art="star" width="48" height="48" alt="" hidden></button>
+          <button class="category-box" data-category="school" aria-keyshortcuts="2" aria-label="Útiles escolares, tecla 2"><span class="crate-art" aria-hidden="true"></span><span class="school-icons" aria-hidden="true"><img data-art="pencil" width="56" height="56" alt="" hidden><img data-art="notebook" width="56" height="56" alt="" hidden></span><span class="category-label">Útiles escolares</span><span class="category-key" aria-hidden="true">2</span><img class="reward" data-art="star" width="48" height="48" alt="" hidden></button>
+          <button class="category-box" data-category="sports" aria-keyshortcuts="3" aria-label="Deportes, tecla 3"><span class="crate-art" aria-hidden="true"></span><img class="category-icon" data-art="football" width="80" height="80" alt="" hidden><span class="category-label">Deportes</span><span class="category-key" aria-hidden="true">3</span><img class="reward" data-art="star" width="48" height="48" alt="" hidden></button>
+        </div>
+        <div class="feedback-wrap"><p id="feedback" role="status" aria-atomic="true" data-tone="ready">Observa el objeto y elige su caja.</p></div>
+      </div>
+      <div id="pause-overlay" class="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden><div class="pause-panel"><span class="eyebrow">Sin prisa</span><h2 id="pause-title">Un pequeño descanso</h2><p id="pause-description">El tiempo y la misión están en pausa.</p><button id="resume" class="button gold">Continuar</button><button id="pause-home" class="button navy">Volver al inicio</button></div></div>
+    </section>
+    <section id="screen-results" class="screen results-screen" aria-labelledby="result-title" hidden>
+      <div class="results-copy">
+        <span class="eyebrow">Cada elección es un nuevo intento</span>
+        <h2 id="result-title" tabindex="-1">¡Buen trabajo!</h2>
+        <div class="result-score"><img id="result-star" data-art="star" width="58" height="58" alt="" hidden><strong id="result-score">0</strong><span id="result-description">objetos clasificados</span></div>
+        <p id="result-message">Gracias por ayudar al osito. ¿Probamos una misión más?</p>
+        <div class="result-actions">
+          <button id="replay" class="button gold" type="button"><span id="replay-label">Jugar de nuevo</span></button>
+          <button id="result-practice" class="button navy" type="button" hidden>Volver a practicar</button>
+          <button id="results-home" class="text-button practice-guide" type="button">Inicio</button>
+        </div>
+      </div>
+      <div class="results-character"><img data-art="celebrate" width="464" height="600" alt="El osito celebra tu participación" hidden></div>
+    </section>
+  </main>
+  <footer class="page-note"><span>Sin cuentas ni partidas guardadas. Solo jugar y volver a intentarlo.</span><span>Escenario y personaje ilustrados con IA; emblema institucional original.</span></footer>
+  <noscript><p class="noscript">Este juego necesita JavaScript para clasificar objetos y controlar el tiempo. No envía datos ni necesita una cuenta.</p></noscript>
+</body></html>
